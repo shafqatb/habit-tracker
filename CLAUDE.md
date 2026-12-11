@@ -1,0 +1,42 @@
+# Habit Tracker: project context for Claude
+
+## What we're building
+A personal habit and goal tracker for iOS and Android, built MVP first, with data synced across a user's devices. The goal is to ship it to the Google Play Store and the Apple App Store. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan.
+
+## MVP scope
+- Email sign-up and sign-in (magic link or password)
+- Create, edit, archive and delete habits (name, daily or chosen weekdays, colour)
+- Daily check-in: tick a habit done for today, untick it
+- Current streak and best streak per habit
+- Sync across devices through the user's account
+- One local reminder per habit at a chosen time
+- Delete my account (both stores require it)
+
+Not in the MVP: goals with targets, charts and history views, widgets, Apple Health / Google Fit, social features, Google or Apple sign-in, full offline-first editing, and a to-do list (a post-MVP idea).
+
+## Stack
+- App: Expo (React Native + TypeScript)
+- Accounts and data: Supabase (Auth + Postgres), with row-level security (RLS) so each user only sees their own data
+- Tests: Jest + React Native Testing Library
+- CI: GitHub Actions (lint, type check, tests on every PR)
+- Store builds and submission: EAS Build and EAS Submit
+- Everything above has a free tier that covers the MVP. The only costs are the store accounts (Google Play US$25 once, Apple US$99 a year).
+
+## About Shafqat (who you're working with)
+- Beginner: no known programming languages yet. Explain what each file and command does, in plain words, and don't assume background knowledge.
+- About 4 hours a week, on weekends. Keep each PR small enough to review and merge in one sitting.
+- Has a Mac (iOS Simulator for testing) and an Android/iOS phone for Expo Go.
+- Prefers the command line (Terminal, `gh`, Claude Code CLI) over VS Code.
+- Wants to learn: Claude Code skills, finding and fixing security issues, one PR per feature or fix, CI/CD, and code reviews.
+- Shafqat merges PRs themselves after reading the review. Never merge for them.
+
+## Working rules
+- One pull request per feature or fix. Keep PRs focused; unrelated changes go in a separate PR.
+- Work on a branch, never directly on `main`.
+- Before opening a PR, run lint, type check and tests, and fix failures.
+- Review each PR with the `/code-review` skill; use `/security-review` in weekend 3 and before every release, and the debug and deploy-checklist skills when they fit.
+- Write tests first for logic with edge cases (streaks, time zones).
+- Never commit secrets. Supabase URL and keys live in a git-ignored env file and in GitHub secrets. Ask Shafqat to paste values locally; never put them in chat or git.
+- Security by default: row-level security on every table, no service-role key in the app, validate input.
+- Briefly explain what you changed and why in each PR description, with the skill or concept it teaches.
+- Tell Shafqat about anything that needs their own account, ID or payment (store sign-ups, final submit buttons); don't try to do it for them.
