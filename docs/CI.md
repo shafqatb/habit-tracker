@@ -19,15 +19,16 @@ From then on the **Merge** button stays disabled until `check` is green.
 
 Also turn on **secret scanning** and **push protection** under **Settings** > **Code security**, before the Supabase keys arrive in the sign-in PR.
 
-Using the command line instead (replace nothing; run as the repo admin):
+Using the command line instead (run inside the repo as its admin; `gh` fills in `{owner}` and `{repo}` from the checkout). This version also applies the rules to admins and blocks force pushes:
 
 ```bash
-gh api -X PUT repos/shafqatb/habit-tracker/branches/main/protection --input - <<'JSON'
+gh api -X PUT repos/{owner}/{repo}/branches/main/protection --input - <<'JSON'
 {
   "required_status_checks": { "strict": true, "contexts": ["check"] },
-  "enforce_admins": false,
+  "enforce_admins": true,
   "required_pull_request_reviews": { "required_approving_review_count": 0 },
-  "restrictions": null
+  "restrictions": null,
+  "allow_force_pushes": false
 }
 JSON
 ```

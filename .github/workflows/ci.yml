@@ -10,10 +10,11 @@ on:
 permissions:
   contents: read
 
-# A new push to the same PR cancels the older, now-outdated run.
+# A new push to the same PR cancels the older, now-outdated run. Runs on main are never cancelled,
+# so every merge gets a complete result.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # The job id ("check") is the name you select as a required status check in branch protection.
@@ -22,6 +23,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The job never pushes, so don't leave the GitHub token in .git/config.
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
