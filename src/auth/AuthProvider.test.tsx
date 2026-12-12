@@ -77,6 +77,14 @@ describe('AuthProvider', () => {
     await act(async () => resolveSession({ data: { session: fakeSession } }));
   });
 
+  it('carries on as signed out when the saved session cannot be read', async () => {
+    fake.auth.getSession.mockRejectedValue(new Error('keychain unavailable'));
+    const { result } = await renderHook(() => useAuth(), { wrapper });
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.session).toBeNull();
+  });
+
   it('reports a configuration error instead of crashing', async () => {
     (getSupabase as jest.Mock).mockImplementation(() => {
       throw new Error('Supabase is not configured.');
@@ -94,6 +102,21 @@ describe('AuthProvider', () => {
     const { result } = await renderHook(() => useAuth(), { wrapper });
 
     await waitFor(() => expect(result.current.configError).toBe('broken'));
+  });
+
+  it('refuses to sign in, sign up or sign out when Supabase is not configured', async () => {
+    (getSupabase as jest.Mock).mockImplementation(() => {
+      throw new Error('Supabase is not configured.');
+    });
+    const { result } = await renderHook(() => useAuth(), { wrapper });
+
+    await expect(result.current.signIn('me@example.com', 'password1')).rejects.toThrow(
+      'not configured',
+    );
+    await expect(result.current.signUp('me@example.com', 'password1')).rejects.toThrow(
+      'not configured',
+    );
+    await expect(result.current.signOut()).rejects.toThrow('not configured');
   });
 
   describe('signIn', () => {

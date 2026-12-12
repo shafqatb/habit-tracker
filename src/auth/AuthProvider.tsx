@@ -1,4 +1,4 @@
-import type { Session } from '@supabase/supabase-js';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -25,7 +25,9 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 // Creates the Supabase client once, or captures why it couldn't be created (missing .env values).
-function setUpSupabase() {
+type Setup = { client: SupabaseClient; configError: null } | { client: null; configError: string };
+
+function setUpSupabase(): Setup {
   try {
     return { client: getSupabase(), configError: null };
   } catch (error) {
@@ -35,7 +37,8 @@ function setUpSupabase() {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   // Passing a function to useState runs it only on the first render.
-  const [{ client, configError }] = useState(setUpSupabase);
+  const [setup] = useState(setUpSupabase);
+  const { client, configError } = setup;
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(client !== null);
 
@@ -45,11 +48,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!client) return;
 
     let cancelled = false;
-    client.auth.getSession().then(({ data }) => {
-      if (cancelled) return;
-      setSession(data.session);
-      setLoading(false);
-    });
+    client.auth
+      .getSession()
+      .then(({ data }) => data.session)
+      // If the saved session can't be read (for example the Keychain is unavailable), carry on
+      // as signed out so the user can still sign in instead of staring at a spinner.
+      .catch(() => null)
+      .then((saved) => {
+        if (cancelled) return;
+        setSession(saved);
+        setLoading(false);
+      });
 
     // Called whenever the user signs in or out, and when the token is refreshed.
     const { data } = client.auth.onAuthStateChange((_event, nextSession) => {
@@ -62,24 +71,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [client]);
 
-  const signIn = useCallback(async (email: string, password: string): Promise<AuthResult> => {
-    const { error } = await getSupabase().auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    return { error: error?.message ?? null };
-  }, []);
+  // The screens that call these only render when the client exists; this guards against misuse.
+  const requireClient = useCallback(() => {
+    if (setup.client === null) throw new Error(setup.configError);
+    return setup.client;
+  }, [setup]);
 
-  const signUp = useCallback(async (email: string, password: string): Promise<SignUpResult> => {
-    const { data, error } = await getSupabase().auth.signUp({ email: email.trim(), password });
-    // With "Confirm email" turned on in Supabase there is no session until the link is clicked.
-    return { error: error?.message ?? null, needsEmailConfirmation: !error && !data.session };
-  }, []);
+  const signIn = useCallback(
+    async (email: string, password: string): Promise<AuthResult> => {
+      const { error } = await requireClient().auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      return { error: error?.message ?? null };
+    },
+    [requireClient],
+  );
+
+  const signUp = useCallback(
+    async (email: string, password: string): Promise<SignUpResult> => {
+      const { data, error } = await requireClient().auth.signUp({ email: email.trim(), password });
+      // With "Confirm email" turned on in Supabase there is no session until the link is clicked.
+      return { error: error?.message ?? null, needsEmailConfirmation: !error && !data.session };
+    },
+    [requireClient],
+  );
 
   const signOut = useCallback(async (): Promise<AuthResult> => {
-    const { error } = await getSupabase().auth.signOut();
+    const { error } = await requireClient().auth.signOut();
     return { error: error?.message ?? null };
-  }, []);
+  }, [requireClient]);
 
   const value = useMemo(
     () => ({ session, loading, configError, signIn, signUp, signOut }),

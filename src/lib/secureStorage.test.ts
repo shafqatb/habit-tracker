@@ -54,7 +54,8 @@ describe('secureStorage', () => {
     await secureStorage.setItem('session', 'short');
 
     expect(await secureStorage.getItem('session')).toBe('short');
-    expect([...store.keys()].sort()).toEqual(['session.0', 'session.count']);
+    expect([...store.keys()].filter((k) => k !== 'session.ptr')).toHaveLength(1);
+    expect(store.size).toBe(2);
   });
 
   it('removes every chunk and the count', async () => {
@@ -65,15 +66,49 @@ describe('secureStorage', () => {
     expect(await secureStorage.getItem('session')).toBeNull();
   });
 
+  it('does nothing when removing a key that was never saved', async () => {
+    await expect(secureStorage.removeItem('session')).resolves.toBeUndefined();
+    expect(store.size).toBe(0);
+  });
+
   it('treats a missing chunk as no value instead of throwing', async () => {
     await secureStorage.setItem('session', 'w'.repeat(1500));
-    store.delete('session.1');
+    const secondChunk = [...store.keys()].find((k) => k.endsWith('.1'))!;
+    store.delete(secondChunk);
 
     expect(await secureStorage.getItem('session')).toBeNull();
   });
 
-  it('treats an unreadable count as no value', async () => {
-    store.set('session.count', 'not-a-number');
+  it.each(['not-a-pointer', 'abc:0', 'abc:'])('treats the pointer %p as no value', async (ptr) => {
+    store.set('session.ptr', ptr);
     expect(await secureStorage.getItem('session')).toBeNull();
+  });
+
+  it('keeps the previous value readable when a write fails part-way', async () => {
+    await secureStorage.setItem('session', 'old value');
+    const before = new Map(store);
+
+    (SecureStore.setItemAsync as jest.Mock).mockRejectedValueOnce(new Error('keychain locked'));
+    await expect(secureStorage.setItem('session', 'new value')).rejects.toThrow('keychain locked');
+
+    expect(await secureStorage.getItem('session')).toBe('old value');
+    expect(new Map(store)).toEqual(before);
+  });
+
+  it('still reports the original failure when cleaning up also fails', async () => {
+    (SecureStore.setItemAsync as jest.Mock).mockRejectedValueOnce(new Error('keychain locked'));
+    (SecureStore.deleteItemAsync as jest.Mock).mockRejectedValueOnce(new Error('cleanup failed'));
+
+    await expect(secureStorage.setItem('session', 'new value')).rejects.toThrow('keychain locked');
+  });
+
+  it('keeps the old value if the pointer write is the step that fails', async () => {
+    await secureStorage.setItem('session', 'old value');
+    (SecureStore.setItemAsync as jest.Mock)
+      .mockImplementationOnce(async (key: string, value: string) => void store.set(key, value))
+      .mockRejectedValueOnce(new Error('killed'));
+
+    await expect(secureStorage.setItem('session', 'new value')).rejects.toThrow('killed');
+    expect(await secureStorage.getItem('session')).toBe('old value');
   });
 });

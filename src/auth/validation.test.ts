@@ -26,8 +26,13 @@ describe('validateCredentials', () => {
     expect(validateCredentials('me@example.com', '12345678')).toBeNull();
   });
 
-  it('allows at most 72 password characters', () => {
+  it('allows at most 72 bytes of password', () => {
     expect(validateCredentials('me@example.com', 'a'.repeat(72))).toBeNull();
-    expect(validateCredentials('me@example.com', 'a'.repeat(73))).toMatch(/at most 72/);
+    expect(validateCredentials('me@example.com', 'a'.repeat(73))).toMatch(/at most 72 bytes/);
+  });
+
+  it('counts bytes, not characters, so 40 three-byte characters are too long', () => {
+    expect(validateCredentials('me@example.com', '€'.repeat(24))).toBeNull(); // 72 bytes
+    expect(validateCredentials('me@example.com', '€'.repeat(40))).toMatch(/at most 72 bytes/);
   });
 });
