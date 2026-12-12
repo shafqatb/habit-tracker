@@ -1,0 +1,46 @@
+name: CI
+
+# Runs on every pull request, and on pushes to main so the main branch is checked after a merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The workflow only needs to read the repository. Least privilege for the automatic GITHUB_TOKEN.
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the older, now-outdated run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The job id ("check") is the name you select as a required status check in branch protection.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json says (and fails if it is out of sync),
+      # so CI and your Mac use the same dependency versions.
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Type check
+        run: npm run typecheck
+
+      # Fails if coverage drops below the 95% threshold configured in package.json.
+      - name: Tests with coverage
+        run: npm run test:coverage
