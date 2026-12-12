@@ -31,7 +31,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - Add Expo-aware libraries with `npx expo install <package>` so versions match the Expo SDK. In Claude's cloud sandbox that command can't reach `api.expo.dev`; use `npm install <package>@<version from node_modules/expo/bundledNativeModules.json>` instead.
 
 ## About Shafqat (who you're working with)
-- Experienced programmer (Java, JavaScript, scripting, jQuery, Bootstrap), but new to TypeScript, React and mobile app development. Don't explain general programming basics. Do explain TypeScript types, React concepts (components, hooks, state) and how they differ from jQuery-style code, plus mobile-specific topics (Expo, native builds, permissions, app stores). Say what each new file and command does.
+- Experienced programmer (Java, Spring Boot expert, JavaScript, scripting, jQuery, Bootstrap), but new to TypeScript, React and mobile app development. Don't explain general programming basics. Do explain TypeScript types, React concepts (components, hooks, state) and how they differ from jQuery-style code, and map backend ideas to Spring Boot equivalents where it helps (controllers, services, filters, dependency injection), plus mobile-specific topics (Expo, native builds, permissions, app stores). Say what each new file and command does.
 - About 4 hours a week, on weekends. Keep each PR small enough to review and merge in one sitting.
 - Has a Mac (iOS Simulator for testing) and an Android/iOS phone for Expo Go.
 - Prefers the command line (Terminal, `gh`, Claude Code CLI) over VS Code.
