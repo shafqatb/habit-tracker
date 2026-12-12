@@ -22,6 +22,13 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - Store builds and submission: EAS Build and EAS Submit
 - Everything above has a free tier that covers the MVP. The only costs are the store accounts (Google Play US$25 once, Apple US$99 a year).
 
+## Commands
+- `npm install`: install dependencies.
+- `npm start`: start the Expo dev server (press `i` for the iOS Simulator, or scan the QR code with Expo Go).
+- `npm run check`: lint, format check, type check and tests with coverage. Run before every PR.
+- `npm run lint`, `npm run format` (rewrites files), `npm run typecheck`, `npm test`, `npm run test:coverage`.
+- Add Expo-aware libraries with `npx expo install <package>` so versions match the Expo SDK. In Claude's cloud sandbox that command can't reach `api.expo.dev`; use `npm install <package>@<version from node_modules/expo/bundledNativeModules.json>` instead.
+
 ## About Shafqat (who you're working with)
 - Experienced programmer (Java, JavaScript, scripting, jQuery, Bootstrap), but new to TypeScript, React and mobile app development. Don't explain general programming basics. Do explain TypeScript types, React concepts (components, hooks, state) and how they differ from jQuery-style code, plus mobile-specific topics (Expo, native builds, permissions, app stores). Say what each new file and command does.
 - About 4 hours a week, on weekends. Keep each PR small enough to review and merge in one sitting.
@@ -33,8 +40,9 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 ## Working rules
 - One pull request per feature or fix. Keep PRs focused; unrelated changes go in a separate PR.
 - Work on a branch, never directly on `main`.
-- Before opening a PR, run lint, type check and tests, and fix failures.
-- Review each PR with the `/code-review` skill; use `/security-review` in weekend 3 and before every release, and the debug and deploy-checklist skills when they fit.
+- Before opening a PR, run `npm run check` (lint, Prettier, type check, tests with coverage) and fix failures.
+- Every PR must keep test coverage at 95% or higher (statements, branches, functions and lines). Jest enforces this through `coverageThreshold` in `package.json`; CI enforces it from the CI PR onward.
+- Every PR gets a `/code-review` and a `/security-review` before Shafqat merges it; summarize the findings in the PR description. Use the debug and deploy-checklist skills when they fit.
 - Write tests first for logic with edge cases (streaks, time zones).
 - Never commit secrets. Supabase URL and keys live in a git-ignored env file and in GitHub secrets. Ask Shafqat to paste values locally; never put them in chat or git.
 - Security by default: row-level security on every table, no service-role key in the app, validate input.
