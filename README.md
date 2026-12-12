@@ -1,2 +1,19 @@
 # habit-tracker
-a personal project for habit tracker.
+
+A personal habit tracker for iOS and Android, built with Expo (React Native + TypeScript). See [CLAUDE.md](CLAUDE.md) for project context and [docs/ROADMAP.md](docs/ROADMAP.md) for the plan.
+
+## Run it locally
+
+Requires Node.js LTS. For the iOS Simulator you also need Xcode; for a real phone, install Expo Go.
+
+```bash
+npm install
+npm start          # then press i for the iOS Simulator, or scan the QR code with Expo Go
+```
+
+## Checks
+
+```bash
+npm run check      # lint + Prettier + type check + tests with a 95% coverage threshold
+npm test           # tests only (watch-free)
+```
