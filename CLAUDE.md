@@ -27,6 +27,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - `npm start`: start the Expo dev server (press `i` for the iOS Simulator, or scan the QR code with Expo Go).
 - `npm run check`: lint, format check, type check and tests with coverage. Run before every PR.
 - `npm run lint`, `npm run format` (rewrites files), `npm run typecheck`, `npm test`, `npm run test:coverage`.
+- Supabase settings: copy `.env.example` to `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; restart with `npm start -- --clear` after changing it. See [docs/SUPABASE.md](docs/SUPABASE.md). Never put a secret or service-role key in an `EXPO_PUBLIC_` variable.
 - Add Expo-aware libraries with `npx expo install <package>` so versions match the Expo SDK. In Claude's cloud sandbox that command can't reach `api.expo.dev`; use `npm install <package>@<version from node_modules/expo/bundledNativeModules.json>` instead.
 
 ## About Shafqat (who you're working with)
@@ -44,6 +45,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - Every PR must keep test coverage at 95% or higher (statements, branches, functions and lines). Jest enforces this through `coverageThreshold` in `package.json`; the CI workflow (`.github/workflows/ci.yml`) runs the same checks on every PR, so a drop below 95% fails the `check` job.
 - Every PR gets a `/code-review` and a `/security-review` before Shafqat merges it; summarize the findings in the PR description. Use the debug and deploy-checklist skills when they fit.
 - Write tests first for logic with edge cases (streaks, time zones).
+- Code lives in `src/` (`auth/`, `lib/`, `screens/`) with tests next to it as `*.test.ts(x)`; `App.tsx` is the root.
 - Never commit secrets. Supabase URL and keys live in a git-ignored env file and in GitHub secrets. Ask Shafqat to paste values locally; never put them in chat or git.
 - Security by default: row-level security on every table, no service-role key in the app, validate input.
 - Briefly explain what you changed and why in each PR description, with the skill or concept it teaches.

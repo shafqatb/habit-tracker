@@ -8,6 +8,7 @@ Requires Node.js 22.13 or newer (`nvm use` picks it up from `.nvmrc`). For the i
 
 ```bash
 npm install
+cp .env.example .env   # then fill in your Supabase values, see docs/SUPABASE.md
 npm start          # then press i for the iOS Simulator, or scan the QR code with Expo Go
 ```
 
