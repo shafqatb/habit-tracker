@@ -31,8 +31,8 @@ yarn-error.*
 *.pem
 
 # local env files (Supabase URL and keys go here; never commit)
-.env
-.env*.local
+.env*
+!.env.example
 
 # typescript
 *.tsbuildinfo

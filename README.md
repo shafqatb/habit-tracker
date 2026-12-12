@@ -4,7 +4,7 @@ A personal habit tracker for iOS and Android, built with Expo (React Native + Ty
 
 ## Run it locally
 
-Requires Node.js LTS. For the iOS Simulator you also need Xcode; for a real phone, install Expo Go.
+Requires Node.js 22.13 or newer (`nvm use` picks it up from `.nvmrc`). For the iOS Simulator you also need Xcode; for a real phone, install Expo Go.
 
 ```bash
 npm install

@@ -26,7 +26,6 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -39,10 +38,12 @@
   "jest": {
     "preset": "jest-expo",
     "collectCoverageFrom": [
-      "App.tsx",
-      "src/**/*.{ts,tsx}",
-      "!src/**/*.test.{ts,tsx}",
-      "!**/*.d.ts"
+      "**/*.{ts,tsx}",
+      "!**/*.test.{ts,tsx}",
+      "!**/*.d.ts",
+      "!**/node_modules/**",
+      "!coverage/**",
+      "!index.ts"
     ],
     "coverageThreshold": {
       "global": {
@@ -52,5 +53,8 @@
         "lines": 95
       }
     }
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
   }
 }
