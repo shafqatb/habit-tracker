@@ -41,7 +41,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - One pull request per feature or fix. Keep PRs focused; unrelated changes go in a separate PR.
 - Work on a branch, never directly on `main`.
 - Before opening a PR, run `npm run check` (lint, Prettier, type check, tests with coverage) and fix failures.
-- Every PR must keep test coverage at 95% or higher (statements, branches, functions and lines). Jest enforces this through `coverageThreshold` in `package.json`; CI enforces it from the CI PR onward.
+- Every PR must keep test coverage at 95% or higher (statements, branches, functions and lines). Jest enforces this through `coverageThreshold` in `package.json`; the CI workflow (`.github/workflows/ci.yml`) runs the same checks on every PR, so a drop below 95% fails the `check` job.
 - Every PR gets a `/code-review` and a `/security-review` before Shafqat merges it; summarize the findings in the PR description. Use the debug and deploy-checklist skills when they fit.
 - Write tests first for logic with edge cases (streaks, time zones).
 - Never commit secrets. Supabase URL and keys live in a git-ignored env file and in GitHub secrets. Ask Shafqat to paste values locally; never put them in chat or git.
