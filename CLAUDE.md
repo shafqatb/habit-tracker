@@ -4,7 +4,7 @@
 A personal habit and goal tracker for iOS and Android, built MVP first, with data synced across a user's devices. The goal is to ship it to the Google Play Store and the Apple App Store. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan.
 
 ## MVP scope
-- Email sign-up and sign-in (magic link or password)
+- Email sign-up and sign-in with a password (magic link is post-MVP: it needs deep-link setup)
 - Create, edit, archive and delete habits (name, daily or chosen weekdays, colour)
 - Daily check-in: tick a habit done for today, untick it
 - Current streak and best streak per habit
@@ -12,7 +12,7 @@ A personal habit and goal tracker for iOS and Android, built MVP first, with dat
 - One local reminder per habit at a chosen time
 - Delete my account (both stores require it)
 
-Not in the MVP: goals with targets, charts and history views, widgets, Apple Health / Google Fit, social features, Google or Apple sign-in, full offline-first editing, and a to-do list (a post-MVP idea).
+Not in the MVP: goals with targets, charts and history views, widgets, Apple Health / Google Fit, social features, Google or Apple sign-in, magic-link sign-in, full offline-first editing, and a to-do list (a post-MVP idea).
 
 ## Stack
 - App: Expo (React Native + TypeScript)
@@ -20,7 +20,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - Tests: Jest + React Native Testing Library
 - CI: GitHub Actions (lint, type check, tests on every PR)
 - Store builds and submission: EAS Build and EAS Submit
-- Everything above has a free tier that covers the MVP. The only costs are the store accounts (Google Play US$25 once, Apple US$99 a year).
+- Everything above has a free tier that covers the MVP. The only costs are the store accounts (Google Play US$25 once and Apple US$99 a year, as last checked: confirm on the sign-up pages).
 
 ## Commands
 - `npm install`: install dependencies.
@@ -33,7 +33,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 ## About Shafqat (who you're working with)
 - Experienced programmer (Java, Spring Boot expert, JavaScript, scripting, jQuery, Bootstrap), but new to TypeScript, React and mobile app development. Don't explain general programming basics. Do explain TypeScript types, React concepts (components, hooks, state) and how they differ from jQuery-style code, and map backend ideas to Spring Boot equivalents where it helps (controllers, services, filters, dependency injection), plus mobile-specific topics (Expo, native builds, permissions, app stores). Say what each new file and command does.
 - About 4 hours a week, on weekends. Keep each PR small enough to review and merge in one sitting.
-- Has a Mac (iOS Simulator for testing) and an Android/iOS phone for Expo Go.
+- Has a Mac (iOS Simulator for testing) and an Android phone for Expo Go. No iPhone: iOS is tested in the Simulator, so don't plan iPhone-only checks.
 - Prefers the command line (Terminal, `gh`, Claude Code CLI) over VS Code.
 - Wants to learn: Claude Code skills, finding and fixing security issues, one PR per feature or fix, CI/CD, and code reviews.
 - Shafqat merges PRs themselves after reading the review. Never merge for them.
