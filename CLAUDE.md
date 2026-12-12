@@ -4,7 +4,7 @@
 A personal habit and goal tracker for iOS and Android, built MVP first, with data synced across a user's devices. The goal is to ship it to the Google Play Store and the Apple App Store. See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan.
 
 ## MVP scope
-- Email sign-up and sign-in (magic link or password)
+- Email sign-up and sign-in with a password (magic link is post-MVP: it needs deep-link setup)
 - Create, edit, archive and delete habits (name, daily or chosen weekdays, colour)
 - Daily check-in: tick a habit done for today, untick it
 - Current streak and best streak per habit
@@ -12,7 +12,7 @@ A personal habit and goal tracker for iOS and Android, built MVP first, with dat
 - One local reminder per habit at a chosen time
 - Delete my account (both stores require it)
 
-Not in the MVP: goals with targets, charts and history views, widgets, Apple Health / Google Fit, social features, Google or Apple sign-in, full offline-first editing, and a to-do list (a post-MVP idea).
+Not in the MVP: goals with targets, charts and history views, widgets, Apple Health / Google Fit, social features, Google or Apple sign-in, magic-link sign-in, full offline-first editing, and a to-do list (a post-MVP idea).
 
 ## Stack
 - App: Expo (React Native + TypeScript)
