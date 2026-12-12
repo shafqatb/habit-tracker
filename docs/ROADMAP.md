@@ -1,6 +1,6 @@
 # Habit tracker MVP roadmap
 
-The MVP is built in 3 weekends of 3 to 4 pull requests each, then 2 to 3 weeks of store testing. The app can be live in both stores about 5 to 6 weeks after starting. A PR that doesn't fit moves to the next weekend and pushes go-live back by about a week.
+You are an experienced programmer who is new to TypeScript and mobile app development, so the plan skips programming basics and spends the time on those two. The MVP is built in 3 weekends of 3 to 4 pull requests each, then 2 to 3 weeks of store testing. The app can be live in both stores about 5 to 6 weeks after starting. A PR that doesn't fit moves to the next weekend and pushes go-live back by about a week.
 
 ## Build and release plan
 
@@ -24,7 +24,7 @@ Every PR gets a code review before it merges: Claude reviews it with the /code-r
 ## How each PR works with Claude Code
 
 1. Ask for that weekend's feature; Claude creates a branch.
-2. Claude writes the change with you, explaining each file, and opens one pull request.
+2. Claude writes the change with you, explaining the TypeScript, React and mobile-specific parts (you already know the general programming), and opens one pull request.
 3. CI runs lint, type check and tests; Claude fixes anything that fails and tells you why it failed.
 4. Claude reviews the PR with the code-review skill; you read the review and ask questions.
 5. You try the change on your phone in Expo Go, then merge.
