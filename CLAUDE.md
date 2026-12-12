@@ -23,7 +23,7 @@ Not in the MVP: goals with targets, charts and history views, widgets, Apple Hea
 - Everything above has a free tier that covers the MVP. The only costs are the store accounts (Google Play US$25 once, Apple US$99 a year).
 
 ## About Shafqat (who you're working with)
-- Beginner: no known programming languages yet. Explain what each file and command does, in plain words, and don't assume background knowledge.
+- Experienced developer in Java, JavaScript, scripting, jQuery and Bootstrap, but new to React, React Native and TypeScript. Don't explain general programming basics; do explain React and TypeScript concepts (components, hooks, state, types) and how they differ from jQuery-style code, and say what each new file and command does.
 - About 4 hours a week, on weekends. Keep each PR small enough to review and merge in one sitting.
 - Has a Mac (iOS Simulator for testing) and an Android/iOS phone for Expo Go.
 - Prefers the command line (Terminal, `gh`, Claude Code CLI) over VS Code.
